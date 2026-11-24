@@ -66,6 +66,7 @@
 .ba-ticker:hover .ba-track { animation-play-state: paused; }
 .ba-track b { color: #9CF469; font-weight: 700; margin-right: 6px; }
 .ba-track .sep { color: #34CC03; }
+.ba-track .ba-titulo { color: #fff; font-weight: 800; }
 .ba-hace-t { color: #9CF469; font-weight: 600; margin-left: 4px; }
 .ba-lado { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; padding: 0 40px 0 20px; }
 .ba-lado a { color: #34CC03; font: 700 1.4rem 'Host Grotesk','DM Sans',sans-serif; text-decoration: none; white-space: nowrap; }
@@ -107,7 +108,7 @@
      En "En vivo" la barra sale primero como Normal; el JS del modo en vivo la viste
      solo si la nota de alert_bar_link está en cobertura en vivo. --}}
 <div class="gh-outer banner-alerta{{#match @custom.alert_bar_mode "En vivo"}} banner-alerta--vivo{{/match}}"
-    {{#match @custom.alert_bar_mode "En vivo"}}data-modo="vivo"{{#if @custom.alert_bar_link}} data-nota="{{@custom.alert_bar_link}}"{{/if}}{{else}}data-modo="normal"{{/match}}>
+    {{#match @custom.alert_bar_mode "En vivo"}}data-modo="vivo"{{#if @custom.alert_bar_link}} data-nota="{{@custom.alert_bar_link}}"{{/if}}{{#if @custom.alert_bar_text}} data-titulo="{{@custom.alert_bar_text}}"{{/if}}{{else}}data-modo="normal"{{/match}}>
     <div class="gh-inner banner-alerta-inner">
         <span class="banner-alerta-badge">{{#if @custom.alert_bar_badge}}{{@custom.alert_bar_badge}}{{else}}⚡ Especial{{/if}}</span>
         <p class="banner-alerta-texto">
@@ -193,6 +194,10 @@
         }).join('')
       // Sin entradas de vivo.py: titular de la nota + «Actualizado hace X min» (se recalcula en pinta())
       : '<span>' + esc(post.title) + ' <span class="ba-hace-t"></span></span><span class="sep">/</span>';
+
+    // Título de la barra (alert_bar_text en Ghost Admin): corre en el ticker, antes de las alertas
+    var titulo = (bar.getAttribute('data-titulo') || '').trim();
+    if (titulo) items = '<span class="ba-titulo">' + esc(titulo) + '</span><span class="sep">/</span>' + items;
 
     // Host Grotesk (la de la marca) solo cuando la barra está en vivo; si no carga, queda DM Sans
     if (!document.querySelector('link[href*="family=Host+Grotesk"]')) {
