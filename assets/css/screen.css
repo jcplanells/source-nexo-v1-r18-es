@@ -3766,3 +3766,26 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
 .post-title-sep-green {
     color: var(--ghost-accent-color);
 }
+
+/* Nota con el tag interno #en-vivo: punto rojo que parpadea en lugar del "__" verde antes del título */
+.post-title-vivo {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin: 0 0.15em 0 0.1em;
+    border-radius: 50%;
+    background: #D62511;
+    vertical-align: 0.12em;
+    animation: postTitleVivo 1.4s ease-out infinite;
+}
+
+@keyframes postTitleVivo {
+    0% { opacity: 1; box-shadow: 0 0 0 0 rgba(214, 37, 17, 0.7); }
+    50% { opacity: 0.35; }
+    70% { box-shadow: 0 0 0 0.35em rgba(214, 37, 17, 0); }
+    100% { opacity: 1; box-shadow: 0 0 0 0 rgba(214, 37, 17, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-title-vivo { animation: none; }
+}

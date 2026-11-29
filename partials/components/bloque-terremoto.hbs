@@ -190,7 +190,54 @@
     }
     .sismo-footer a { color: var(--sw-green); font-weight: 700; text-decoration: none; font-size: 1.15rem; }
 
+    /* Vista compacta (por defecto): solo la franja con los números.
+       El botón "Ver gráficas y detalle" abre la vista completa. */
+    .sismo-widget.is-collapsed .sismo-grid { display: block; }
+    .sismo-widget.is-collapsed .sismo-charts,
+    .sismo-widget.is-collapsed .sismo-footer { display: none; }
+    .sismo-widget.is-collapsed .sismo-resumen {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.3fr) 3fr;
+        gap: 12px;
+        align-items: stretch;
+    }
+    .sismo-widget.is-collapsed .sismo-total-card {
+        margin-bottom: 0;
+        padding: 14px 16px;
+    }
+    .sismo-widget.is-collapsed .sismo-total-value { font-size: 3rem; }
+    .sismo-widget.is-collapsed .sismo-progress { margin-top: 10px; height: 18px; }
+    .sismo-widget.is-collapsed .sismo-stats { grid-template-columns: repeat(4, 1fr); }
+    .sismo-widget.is-collapsed .sismo-header { margin-bottom: 12px; }
+
+    .sismo-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        margin-top: 14px;
+        padding: 10px 16px;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 12px;
+        color: #fff;
+        font: inherit;
+        font-size: 1.3rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .sismo-toggle:hover { border-color: var(--sw-salmon); color: var(--sw-salmon); }
+    .sismo-toggle-icon { transition: transform 0.2s ease; }
+    .sismo-widget:not(.is-collapsed) .sismo-toggle-icon { transform: rotate(180deg); }
+
+    @media (max-width: 1000px) {
+        .sismo-widget.is-collapsed .sismo-stats { grid-template-columns: 1fr 1fr; }
+    }
+
     @media (max-width: 767px) {
+        .sismo-widget { padding: 16px; }
+        .sismo-widget.is-collapsed .sismo-resumen { grid-template-columns: 1fr; }
         .sismo-grid { grid-template-columns: 1fr; }
         .sismo-stats { grid-template-columns: 1fr 1fr; }
         .sismo-total-value { font-size: 3rem; }
@@ -205,7 +252,7 @@
             </span>
         </h2>
 
-        <div class="sismo-widget" id="sismo-widget">
+        <div class="sismo-widget is-collapsed" id="sismo-widget">
             <div class="sismo-loading">Cargando el listado de sismos…</div>
         </div>
 
@@ -344,7 +391,7 @@
                 '<span class="sismo-updated">Listado del IGC al ' + corte + '</span>' +
             '</div>' +
             '<div class="sismo-grid">' +
-                '<div>' +
+                '<div class="sismo-resumen">' +
                     '<div class="sismo-total-card">' +
                         '<div class="sismo-total-value">' + R.length.toLocaleString('es-PA') + '</div>' +
                         '<div class="sismo-total-label">réplicas desde el terremoto de 7.7 del viernes 9 de octubre</div>' +
@@ -404,8 +451,40 @@
             '<div class="sismo-footer">' +
                 '<span>Fuente: Instituto de Geociencias de la Universidad de Panamá (magnitudes preliminares pueden cambiar). Terremoto: USGS.</span>' +
                 '<a href="https://pro.nexo.la/terremoto.html">Ver el tablero completo →</a>' +
-            '</div>';
+            '</div>' +
+            '<button type="button" class="sismo-toggle" aria-controls="sismo-widget"></button>';
+        pintarToggle();
     }
+
+    // Abrir / cerrar. El estado vive fuera de render() porque el widget se vuelve
+    // a dibujar cada 5 minutos y no debe cerrarse solo.
+    var abierto = false;
+    function pintarToggle() {
+        root.classList.toggle('is-collapsed', !abierto);
+        var btn = root.querySelector('.sismo-toggle');
+        if (!btn) return;
+        btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        btn.innerHTML = '<span>' + (abierto ? 'Ver menos' : 'Ver gráficas y detalle') + '</span>' +
+            '<span class="sismo-toggle-icon" aria-hidden="true">▾</span>';
+    }
+    root.addEventListener('click', function (ev) {
+        if (!ev.target.closest('.sismo-toggle')) return;
+        abierto = !abierto;
+        pintarToggle();
+        if (abierto) {
+            // Cuántas personas abren el widget (Umami, stats.nexo.la).
+            try {
+                if (window.umami && typeof window.umami.track === 'function') {
+                    window.umami.track('terremoto-widget-abrir', {
+                        pagina: location.pathname,
+                        disp: window.matchMedia('(max-width: 767px)').matches ? 'movil' : 'escritorio'
+                    });
+                }
+            } catch (e) {}
+        } else {
+            root.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+    });
 
     function cargar() {
         fetch(DATA_URL + '?v=' + Date.now())
