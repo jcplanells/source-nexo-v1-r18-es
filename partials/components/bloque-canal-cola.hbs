@@ -185,7 +185,54 @@
     }
     .canal-cola-footer a { color: rgba(255,255,255,0.4); }
 
+    /* Vista compacta (por defecto): solo la franja con los números.
+       El botón "Ver gráficas y detalle" abre la vista completa. */
+    .canal-cola-widget.is-collapsed .canal-cola-grid { display: block; }
+    .canal-cola-widget.is-collapsed .canal-cola-charts,
+    .canal-cola-widget.is-collapsed .canal-cola-footer { display: none; }
+    .canal-cola-widget.is-collapsed .canal-cola-resumen {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.3fr) 3fr;
+        gap: 12px;
+        align-items: stretch;
+    }
+    .canal-cola-widget.is-collapsed .canal-cola-total-card {
+        margin-bottom: 0;
+        padding: 14px 16px;
+    }
+    .canal-cola-widget.is-collapsed .canal-cola-total-value { font-size: 3rem; }
+    .canal-cola-widget.is-collapsed .canal-cola-progress { margin-top: 10px; height: 18px; }
+    .canal-cola-widget.is-collapsed .canal-cola-stats { grid-template-columns: repeat(4, 1fr); }
+    .canal-cola-widget.is-collapsed .canal-cola-header { margin-bottom: 12px; }
+
+    .canal-cola-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        margin-top: 14px;
+        padding: 10px 16px;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 12px;
+        color: #fff;
+        font: inherit;
+        font-size: 1.3rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .canal-cola-toggle:hover { border-color: var(--cc-green); color: var(--cc-green); }
+    .canal-cola-toggle-icon { transition: transform 0.2s ease; }
+    .canal-cola-widget:not(.is-collapsed) .canal-cola-toggle-icon { transform: rotate(180deg); }
+
+    @media (max-width: 1000px) {
+        .canal-cola-widget.is-collapsed .canal-cola-stats { grid-template-columns: 1fr 1fr; }
+    }
+
     @media (max-width: 767px) {
+        .canal-cola-widget { padding: 16px; }
+        .canal-cola-widget.is-collapsed .canal-cola-resumen { grid-template-columns: 1fr; }
         .canal-cola-grid { grid-template-columns: 1fr; }
         .canal-cola-stats { grid-template-columns: 1fr 1fr; }
         .canal-cola-total-value { font-size: 3rem; }
@@ -200,7 +247,7 @@
             </span>
         </h2>
 
-        <div class="canal-cola-widget" id="canal-cola-widget">
+        <div class="canal-cola-widget is-collapsed" id="canal-cola-widget">
             <div class="canal-cola-loading">Cargando datos del Canal…</div>
         </div>
     </div>
@@ -346,7 +393,7 @@
                 '<span class="canal-cola-updated">Dato al ' + d.actualizado_texto + '</span>' +
             '</div>' +
             '<div class="canal-cola-grid">' +
-                '<div>' +
+                '<div class="canal-cola-resumen">' +
                     '<div class="canal-cola-total-card">' +
                         '<div class="canal-cola-total-value">' + e.total + '</div>' +
                         '<div class="canal-cola-total-label">buques esperando turno</div>' +
@@ -406,9 +453,35 @@
             '<div class="canal-cola-footer">' +
                 '<span>Fuente: ' + d.fuente + '</span>' +
                 '<span>nexo.la</span>' +
-            '</div>';
+            '</div>' +
+            '<button type="button" class="canal-cola-toggle" aria-expanded="false" aria-controls="canal-cola-widget">' +
+                '<span class="canal-cola-toggle-text">Ver gráficas y detalle</span>' +
+                '<span class="canal-cola-toggle-icon" aria-hidden="true">▾</span>' +
+            '</button>';
 
         root.innerHTML = html;
+
+        var btn = root.querySelector('.canal-cola-toggle');
+        var abierto = false;
+        btn.addEventListener('click', function () {
+            abierto = !abierto;
+            root.classList.toggle('is-collapsed', !abierto);
+            btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+            btn.querySelector('.canal-cola-toggle-text').textContent = abierto ? 'Ver menos' : 'Ver gráficas y detalle';
+            if (abierto) {
+                // Cuántas personas abren el widget (Umami, stats.nexo.la).
+                try {
+                    if (window.umami && typeof window.umami.track === 'function') {
+                        window.umami.track('canal-widget-abrir', {
+                            pagina: location.pathname,
+                            disp: window.matchMedia('(max-width: 767px)').matches ? 'movil' : 'escritorio'
+                        });
+                    }
+                } catch (e) {}
+            } else {
+                root.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+        });
     }
 
     fetch(DATA_URL + '?v=' + Date.now())

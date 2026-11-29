@@ -52,3 +52,11 @@ La home se recarga sola cada 5 minutos (`default.hbs`). La recarga la hace un sc
 - Cuando la persona vuelve a la pestaña o interactúa (toca, hace scroll o usa el teclado), se registra la visita y empieza a contar los bloques vistos con normalidad.
 
 Antes de este cambio (hasta la subida de la versión con la recarga marcada), las pestañas abiertas inflaban las visitas a la home: usar visitas únicas (`COUNT(DISTINCT visit_id)`) como denominador para esos datos.
+
+## Widget del Canal de Panamá
+
+El widget (`partials/components/bloque-canal-cola.hbs`) se muestra compacto: solo los números. El botón "Ver gráficas y detalle" lo abre y envía a Umami el evento **canal-widget-abrir** (una vez cada vez que se abre). Datos: `pagina` (ruta donde está el widget) y `disp` (`movil` o `escritorio`). Para la tasa de apertura, dividir entre los eventos `portada-bloque-visto` con `bloque = canal-cola`.
+
+## Widget del terremoto
+
+Igual que el del Canal: `partials/components/bloque-terremoto.hbs` se muestra compacto y el botón "Ver gráficas y detalle" envía **terremoto-widget-abrir** con `pagina` y `disp`. Tasa de apertura: dividir entre `portada-bloque-visto` con `bloque = terremoto`. El widget se vuelve a dibujar cada 5 minutos y conserva el estado abierto o cerrado.
