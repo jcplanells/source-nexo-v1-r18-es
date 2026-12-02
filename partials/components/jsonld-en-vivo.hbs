@@ -1,0 +1,29 @@
+{{!-- LiveBlogPosting para Google cuando la nota lleva el tag #en-vivo (slug hash-en-vivo).
+     Va en el HTML que entrega el servidor, para que Google sepa que es un en vivo
+     sin tener que ejecutar JavaScript. Se incluye desde default.hbs, dentro de {{#post}}.
+
+     - Si la nota ya trae el LiveBlogPosting de vivo.py en el code injection, no se
+       incluye este (ver default.hbs): vivo.py manda porque además tiene las entradas.
+     - coverageStartTime = hora de publicación. Para terminar el en vivo se quita el
+       tag #en-vivo: la nota vuelve a ser NewsArticle.
+     - headline, image, author y publisher van aquí con lo mínimo; el script de
+       default.hbs los reemplaza con los del Article de Ghost (ya escapados para JSON)
+       y después borra ese Article, para que Google no vea dos tipos de nota. --}}
+<script type="application/ld+json" data-nexo-vivo="tema">
+{
+    "@context": "https://schema.org",
+    "@type": "LiveBlogPosting",
+    "url": "{{url absolute="true"}}",
+    "mainEntityOfPage": "{{url absolute="true"}}",
+    "headline": "{{title}}",
+    {{#if feature_image}}"image": "{{img_url feature_image absolute="true"}}",{{/if}}
+    "datePublished": "{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}",
+    "dateModified": "{{date updated_at format="YYYY-MM-DDTHH:mm:ssZ"}}",
+    "coverageStartTime": "{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}",
+    "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "{{@site.title}}",
+        "url": "{{@site.url}}"
+    }
+}
+</script>

@@ -163,16 +163,43 @@
     {{!-- This tag outputs all your advanced SEO meta, structured data, and other important settings, it should always be the last tag before the closing head tag --}}
     {{ghost_head}}
 
+    {{!-- Nota en vivo (tag #en-vivo): LiveBlogPosting en el HTML del servidor, salvo que
+         vivo.py ya haya puesto el suyo en el code injection de la nota. --}}
+    {{#is "post"}}{{#post}}{{#has tag="#en-vivo"}}
+        {{#if codeinjection_head}}
+            {{#match codeinjection_head "~" "LiveBlogPosting"}}{{else}}{{> "components/jsonld-en-vivo"}}{{/match}}
+        {{else}}
+            {{> "components/jsonld-en-vivo"}}
+        {{/if}}
+    {{/has}}{{/post}}{{/is}}
+
     <script>
     (function() {
-        var ldScripts = document.querySelectorAll('script[type="application/ld+json"]');
-        var hasLiveBlog = [].some.call(ldScripts, function(s) {
-            try { return JSON.parse(s.textContent)['@type'] === 'LiveBlogPosting'; } catch(e) { return false; }
-        });
+        var ldScripts = [].slice.call(document.querySelectorAll('script[type="application/ld+json"]'));
+        function leer(s) { try { return JSON.parse(s.textContent); } catch(e) { return null; } }
+        var liveBlogs = ldScripts.filter(function(s) { var d = leer(s); return d && d['@type'] === 'LiveBlogPosting'; });
+        var hasLiveBlog = liveBlogs.length > 0;
         if (hasLiveBlog) {
-            [].forEach.call(ldScripts, function(s) {
-                try { if (JSON.parse(s.textContent)['@type'] === 'Article') s.parentNode.removeChild(s); } catch(e) {}
+            // El LiveBlogPosting del tema (partial jsonld-en-vivo) toma headline, imagen, autor
+            // y publisher del Article de Ghost, que ya vienen bien escapados.
+            var tema = liveBlogs.filter(function(s) { return s.getAttribute('data-nexo-vivo') === 'tema'; })[0];
+            if (tema && liveBlogs.length > 1) {
+                // Por si vivo.py también puso uno: manda el de vivo.py, que tiene las entradas
+                tema.parentNode.removeChild(tema);
+                tema = null;
+            }
+            var article = null;
+            ldScripts.forEach(function(s) {
+                var d = leer(s);
+                if (d && d['@type'] === 'Article') { article = d; s.parentNode.removeChild(s); }
             });
+            if (tema && article) {
+                var vivo = leer(tema);
+                ['headline', 'description', 'image', 'author', 'publisher', 'keywords'].forEach(function(k) {
+                    if (article[k] !== undefined) vivo[k] = article[k];
+                });
+                tema.textContent = JSON.stringify(vivo);
+            }
         }
         {{#is "post"}}
         // En notas, Ghost emite "Article"; para Google News se reetiqueta como "NewsArticle".
