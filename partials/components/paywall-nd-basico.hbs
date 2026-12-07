@@ -1,0 +1,64 @@
+{{!-- Aviso de las notas con el tag interno #paywall para quien no tiene acceso.
+     Lo que protege la nota NO es el tag: es la visibilidad "Specific tiers → Nexo Data"
+     de la nota en Ghost. Ghost corta el contenido en el servidor; este partial solo
+     reemplaza su aviso genérico (en inglés) por uno de Nexo.
+     El tier Nexo Data se les da a los miembros con la etiqueta nd_basico (flujo de n8n).
+     Se incluye desde post.hbs dentro de {{#has tag="#paywall"}}{{#unless access}}. --}}
+<style>
+    .tag-hash-paywall .gh-content .gh-post-upgrade-cta { display: none; }
+    .nx-paywall {
+        margin: 8px auto 48px;
+        padding: 32px 28px;
+        border-radius: 12px;
+        background: #0b1f14;
+        color: #fff;
+        text-align: center;
+    }
+    .nx-paywall-lock {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #34CC03;
+        color: #0b1f14;
+        margin-bottom: 14px;
+    }
+    .nx-paywall-title {
+        margin: 0 0 8px;
+        font-size: 2.2rem;
+        line-height: 1.25;
+        color: #fff;
+    }
+    .nx-paywall-text {
+        margin: 0 auto 20px;
+        max-width: 480px;
+        font-size: 1.6rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.8);
+    }
+    .nx-paywall-btn {
+        display: inline-block;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: #34CC03;
+        color: #0b1f14;
+        font-weight: 700;
+        font-size: 1.5rem;
+        text-decoration: none;
+    }
+    .nx-paywall-btn:hover { opacity: 0.9; }
+</style>
+<aside class="nx-paywall gh-canvas" aria-label="Contenido exclusivo Nexo Data">
+    <span class="nx-paywall-lock" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </span>
+    <h2 class="nx-paywall-title">Esta nota es exclusiva para miembros Nexo Data</h2>
+    {{#if @member}}
+        <p class="nx-paywall-text">Tu cuenta todavía no tiene acceso Nexo Data. Si crees que es un error, escríbenos y lo revisamos.</p>
+    {{else}}
+        <p class="nx-paywall-text">Si ya tienes acceso, inicia sesión con tu correo para seguir leyendo.</p>
+        <a class="nx-paywall-btn" href="#/portal/signin" data-portal="signin">Iniciar sesión</a>
+    {{/if}}
+</aside>

@@ -108,6 +108,11 @@
             {{content}}
         </section>
 
+        {{!-- Notas con #paywall: aviso propio para quien no tiene el tier Nexo Data. --}}
+        {{#has tag="#paywall"}}{{#unless access}}
+            {{> "components/paywall-nd-basico"}}
+        {{/unless}}{{/has}}
+
         <div class="gh-canvas">
             {{> "components/fuentes-preferidas"}}
         </div>
@@ -126,7 +131,7 @@
 
             var cta = document.getElementById('cta-inline-wrap');
             var ctaInserted = false;
-            if (cta && !window._nexoIsMember && ctaTarget) {
+            if (cta && !window._nexoIsMember && ctaTarget && !document.querySelector('.nx-paywall')) {
                 cta.style.display = '';
                 ctaTarget.parentNode.insertBefore(cta, ctaTarget.nextSibling);
                 ctaInserted = true;

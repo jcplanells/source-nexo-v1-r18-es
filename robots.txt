@@ -6,4 +6,27 @@ Disallow: /members/api/comments/counts/
 Disallow: /r/
 Disallow: /webmentions/receive/
 Disallow: /.ghost/analytics/api/
+Disallow: /trade/api/
 Sitemap: https://nexo.la/news-sitemap.xml
+Sitemap: https://nexo.la/trade/sitemap.xml
+
+# Nexo Trade (nexo.la/trade): los robots que entrenan modelos no entran al directorio.
+# Los que buscan y citan (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
+# Claude-User) siguen con las reglas de arriba. Decisión de Annette, 6-dic-2026.
+User-agent: GPTBot
+Disallow: /trade/
+
+User-agent: ClaudeBot
+Disallow: /trade/
+
+User-agent: CCBot
+Disallow: /trade/
+
+User-agent: Google-Extended
+Disallow: /trade/
+
+User-agent: Applebot-Extended
+Disallow: /trade/
+
+User-agent: Bytespider
+Disallow: /trade/
