@@ -2,7 +2,8 @@
      Lo que protege la nota NO es el tag: es la visibilidad "Specific tiers → Nexo Data"
      de la nota en Ghost. Ghost corta el contenido en el servidor; este partial solo
      reemplaza su aviso genérico (en inglés) por uno de Nexo.
-     El tier Nexo Data se les da a los miembros con la etiqueta nd_basico (flujo de n8n).
+     El tier Nexo Data lo da y lo quita pro.nexo.la/ghost_member.php según las etiquetas
+     nd_basico / nd_pro (repo nexo-pagos, desde el 9-dic-2026).
      Se incluye desde post.hbs dentro de {{#has tag="#paywall"}}{{#unless access}}. --}}
 <style>
     .tag-hash-paywall .gh-content .gh-post-upgrade-cta { display: none; }
@@ -49,16 +50,34 @@
         text-decoration: none;
     }
     .nx-paywall-btn:hover { opacity: 0.9; }
+    .nx-paywall-sub {
+        margin: 18px 0 0;
+        font-size: 1.4rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.7);
+    }
+    .nx-paywall-sub a {
+        color: #34CC03;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
 </style>
 <aside class="nx-paywall gh-canvas" aria-label="Contenido exclusivo Nexo Data">
     <span class="nx-paywall-lock" aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     </span>
     <h2 class="nx-paywall-title">Esta nota es exclusiva para miembros Nexo Data</h2>
+    {{!-- v50: el botón principal lleva a la oferta. Ghost no manda código a un correo que
+         no es miembro (aunque el Portal diga que sí), así que al lector nuevo hay que
+         mandarlo a comprar, no a iniciar sesión. --}}
     {{#if @member}}
-        <p class="nx-paywall-text">Tu cuenta todavía no tiene acceso Nexo Data. Si crees que es un error, escríbenos y lo revisamos.</p>
+        <p class="nx-paywall-text">Tu cuenta todavía no tiene acceso Nexo Data. Suscríbete para leer esta nota y todo el análisis de Nexo Data.</p>
+        <a class="nx-paywall-btn" href="https://nexo.la/oferta">Suscríbete a Nexo Data</a>
+        <p class="nx-paywall-sub">¿Ya pagaste? Escríbenos a <a href="mailto:info@nexo.la">info@nexo.la</a> y lo revisamos.</p>
     {{else}}
-        <p class="nx-paywall-text">Si ya tienes acceso, inicia sesión con tu correo para seguir leyendo.</p>
-        <a class="nx-paywall-btn" href="#/portal/signin" data-portal="signin">Iniciar sesión</a>
+        <p class="nx-paywall-text">Suscríbete para leer esta nota y todo el análisis de Nexo Data.</p>
+        <a class="nx-paywall-btn" href="https://nexo.la/oferta">Suscríbete a Nexo Data</a>
+        <p class="nx-paywall-sub">¿Ya eres suscriptor? <a href="#/portal/signin" data-portal="signin">Inicia sesión</a> con el correo con que pagaste.</p>
     {{/if}}
 </aside>
