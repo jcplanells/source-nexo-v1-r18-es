@@ -56,6 +56,13 @@
         line-height: 1.5;
         color: rgba(255, 255, 255, 0.7);
     }
+    .nx-paywall-note {
+        margin: 10px auto 0;
+        max-width: 440px;
+        font-size: 1.25rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.55);
+    }
     .nx-paywall-sub a {
         color: #34CC03;
         font-weight: 600;
@@ -79,5 +86,7 @@
         <p class="nx-paywall-text">Suscríbete para leer esta nota y todo el análisis de Nexo Data.</p>
         <a class="nx-paywall-btn" href="https://nexo.la/oferta">Suscríbete a Nexo Data</a>
         <p class="nx-paywall-sub">¿Ya eres suscriptor? <a href="#/portal/signin" data-portal="signin">Inicia sesión</a> con el correo con que pagaste.</p>
+        {{!-- v51: el Portal dice que mandó el código aunque el correo no sea miembro. --}}
+        <p class="nx-paywall-note">Si el código no te llega en un minuto, ese correo no tiene suscripción: revisa tu carpeta de spam, prueba con el correo con que pagaste o suscríbete.</p>
     {{/if}}
 </aside>
