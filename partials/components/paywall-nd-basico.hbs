@@ -63,7 +63,17 @@
         line-height: 1.5;
         color: rgba(255, 255, 255, 0.55);
     }
-    .nx-paywall-sub a {
+    .nx-paywall-help {
+        margin: 22px auto 0;
+        padding-top: 16px;
+        max-width: 440px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 1.3rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.7);
+    }
+    .nx-paywall-sub a,
+    .nx-paywall-help a {
         color: #34CC03;
         font-weight: 600;
         text-decoration: underline;
@@ -81,7 +91,6 @@
     {{#if @member}}
         <p class="nx-paywall-text">Tu cuenta todavía no tiene acceso Nexo Data. Suscríbete para leer esta nota y todo el análisis de Nexo Data.</p>
         <a class="nx-paywall-btn" href="https://nexo.la/oferta">Suscríbete a Nexo Data</a>
-        <p class="nx-paywall-sub">¿Ya pagaste? Escríbenos a <a href="mailto:info@nexo.la">info@nexo.la</a> y lo revisamos.</p>
     {{else}}
         <p class="nx-paywall-text">Suscríbete para leer esta nota y todo el análisis de Nexo Data.</p>
         <a class="nx-paywall-btn" href="https://nexo.la/oferta">Suscríbete a Nexo Data</a>
@@ -89,4 +98,6 @@
         {{!-- v51: el Portal dice que mandó el código aunque el correo no sea miembro. --}}
         <p class="nx-paywall-note">Si el código no te llega en un minuto, ese correo no tiene suscripción: revisa tu carpeta de spam, prueba con el correo con que pagaste o suscríbete.</p>
     {{/if}}
+    {{!-- v52: contacto para cualquier problema, al final del aviso para todos. --}}
+    <p class="nx-paywall-help">¿Tienes problemas para entrar? Escríbenos a <a href="mailto:info@nexo.la">info@nexo.la</a>.</p>
 </aside>
