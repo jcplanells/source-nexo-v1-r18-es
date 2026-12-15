@@ -1,0 +1,33 @@
+{{!-- v54: medición de notas restringidas por tier (o solo de pago) en Umami (stats.nexo.la).
+      Un evento "nota-tier-vista" por carga de la nota, con:
+        - slug: la nota
+        - acceso: "si" (ve la nota completa) o "no" (ve el aviso)
+        - lector: "con-acceso", "registrado-sin-acceso" o "anonimo"
+        - miembro: uuid interno de Ghost (no el correo), solo cuando acceso = "si",
+          para contar personas distintas y no solo visitas.
+      Se usa desde post.hbs; solo se imprime si la nota no es pública ni solo para registrados. --}}
+<script>
+(function () {
+    if (window.__nexoMedicionTier) return;
+    window.__nexoMedicionTier = true;
+
+    var datos = {
+        slug: '{{slug}}',
+        acceso: {{#if access}}'si'{{else}}'no'{{/if}},
+        lector: {{#if access}}'con-acceso'{{else}}{{#if @member}}'registrado-sin-acceso'{{else}}'anonimo'{{/if}}{{/if}}
+    };
+    {{#if access}}{{#if @member}}datos.miembro = '{{@member.uuid}}';{{/if}}{{/if}}
+
+    // El script de Umami entra por Code Injection y puede cargar después que este: se espera hasta ~15 s.
+    var intentos = 0;
+    (function enviar() {
+        try {
+            if (window.umami && typeof window.umami.track === 'function') {
+                window.umami.track('nota-tier-vista', datos);
+                return;
+            }
+        } catch (e) { return; }
+        if (++intentos < 30) setTimeout(enviar, 500);
+    }());
+}());
+</script>

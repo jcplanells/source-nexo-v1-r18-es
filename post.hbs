@@ -113,6 +113,10 @@
             {{> "components/paywall-nd-basico"}}
         {{/unless}}{{/has}}
 
+        {{!-- v54: cuántas personas con acceso ven las notas restringidas por tier (Umami). --}}
+        {{#match visibility "tiers"}}{{> "components/medicion-tier"}}{{/match}}
+        {{#match visibility "paid"}}{{> "components/medicion-tier"}}{{/match}}
+
         <div class="gh-canvas">
             {{> "components/fuentes-preferidas"}}
         </div>
