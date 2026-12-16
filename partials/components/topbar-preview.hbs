@@ -86,6 +86,11 @@
         .topbar-preview-divider {
             height: 12px;
         }
+        /* 16-dic-2026, decisión de Irma: en celular sin Careers (y sin su divisor) */
+        .topbar-preview-links a[href*="/careers"],
+        .topbar-preview-links .topbar-preview-divider:has(+ a[href*="/careers"]) {
+            display: none;
+        }
     }
 </style>
 
