@@ -17,9 +17,14 @@
             </figure>
         {{/if}}
         <div class="gh-card-wrapper">
-            {{#if primary_tag}}
-                <p class="gh-card-tag">{{primary_tag.name}}</p>
-            {{/if}}
+            {{!-- v55: las notas con #paywall dicen "Reporte especial de Nexo Data" en azul nexo en vez de la sección --}}
+            {{#has tag="#paywall"}}
+                <p class="gh-card-tag gh-card-tag-nd" style="color:#3366FF">REPORTE ESPECIAL DE NEXO DATA</p>
+            {{else}}
+                {{#if primary_tag}}
+                    <p class="gh-card-tag">{{primary_tag.name}}</p>
+                {{/if}}
+            {{/has}}
             <h3 class="gh-card-title is-title"><span class="post-time">{{date published_at format="h:mm a"}}</span> {{#if separator}}{{#has tag="#en-vivo"}}<span class="post-title-vivo" role="img" aria-label="En vivo"></span>{{else}}<strong class="post-title-sep{{#if sepColor}} post-title-sep-{{sepColor}}{{/if}}">{{separator}}</strong>{{/has}}{{else}}{{#unless hideSep}}—{{/unless}}{{/if}} {{title}}</h3>
             {{#if custom_excerpt}}
                 <p class="gh-card-excerpt is-body">{{custom_excerpt}}</p>
