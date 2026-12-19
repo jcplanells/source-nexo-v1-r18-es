@@ -10,6 +10,7 @@ de tag de Ghost (`/tag/{slug}/`) solo muestran un tag, así que para que el
 | URL | Filtro | Plantilla | Usada por |
 |---|---|---|---|
 | `/agua-y-energia/` | `primary_tag:[agua,energia,logistica]` | `agua-energia.hbs` | `partials/components/bloque-agua-energia.hbs` (título y "ver más...") |
+| `/nexo-data/` | `tag:hash-paywall` (tag interno #paywall) | `nexo-data.hbs` | Menú de navegación (Ajustes → Navegación) |
 
 El filtro del channel debe coincidir con el filtro del `{{#get}}` del bloque. Si
 se añade o quita un tag en uno, hay que cambiarlo también en el otro.

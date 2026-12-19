@@ -8,6 +8,12 @@ routes:
     filter: primary_tag:[agua,energia,logistica]
     template: agua-energia
 
+  # Archivo de las notas exclusivas Nexo Data (tag interno #paywall). Tema v58.
+  /nexo-data/:
+    controller: channel
+    filter: tag:hash-paywall
+    template: nexo-data
+
 collections:
   /:
     permalink: /{slug}/
