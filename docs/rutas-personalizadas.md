@@ -46,6 +46,7 @@ Ejemplo para Economía y Finanzas:
    los channels no reciben la clase `tag-template` en el `<body>`, y sin ella la
    página pierde el layout de las páginas de tag (nota grande + 2 en columna +
    banner + grilla de 3). `default.hbs` la inserta con `{{{block "body_class"}}}`.
+   Cambiar también el texto del `{{#contentFor "page_title"}}` (título de la pestaña).
    Mantener también el bloque `{{#contentFor "archive_ads"}}`: los scripts de
    Google Ad Manager (`partials/ads/gpt-loader.hbs` y `partials/ads/archive.hbs`)
    solo se cargan solos en páginas de tag/autor. Sin ese bloque el banner tras la
@@ -55,7 +56,10 @@ Ejemplo para Economía y Finanzas:
 
 ## Limitaciones conocidas
 
-- El `<title>` de la página del channel es el título del sitio, no
-  "Agua, Energía y Logística" (los channels no tienen metadatos propios).
+- Los channels no tienen metadatos propios: Ghost les pone el título del sitio
+  («nexo.la (Page 1)»). Desde la v59 cada plantilla de channel fija el título de la
+  pestaña con `{{#contentFor "page_title"}}Nombre | {{@site.title}}{{/contentFor}}`
+  (ver `agua-energia.hbs`); `default.hbs` lo usa y, si no está, cae a `meta_title`.
+  Las etiquetas para redes (og:title) siguen con el título del sitio.
 - Las notas siguen apareciendo también en sus páginas de tag individuales
   (`/tag/agua/`, `/tag/energia/`, `/tag/logistica/`); el channel no las reemplaza.

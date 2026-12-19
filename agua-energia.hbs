@@ -6,6 +6,8 @@
 --}}
 {{!-- Los channels no reciben la clase tag-template; se añade para heredar el layout de las páginas de tag --}}
 {{#contentFor "body_class"}} tag-template{{/contentFor}}
+{{!-- Título de la pestaña: los channels no tienen metadatos propios y Ghost pondría "nexo.la (Page 1)" --}}
+{{#contentFor "page_title"}}Agua, Energía y Logística{{#if pagination.prev}} (página {{pagination.page}}){{/if}} | {{@site.title}}{{/contentFor}}
 {{!-- Los scripts de anuncios de default.hbs solo cargan en {{#is "tag, author"}}; se inyectan aquí para el banner-archive --}}
 {{#contentFor "archive_ads"}}
     {{> "ads/gpt-loader"}}
