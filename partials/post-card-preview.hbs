@@ -17,9 +17,9 @@
             </figure>
         {{/if}}
         <div class="gh-card-wrapper">
-            {{!-- v55: las notas con #paywall dicen "Reporte especial de Nexo Data" en azul nexo en vez de la sección --}}
+            {{!-- v57: las notas con #paywall dicen "Exclusivo Nexo Data" en azul nexo en vez de la sección (v55 decía "Reporte especial de Nexo Data") --}}
             {{#has tag="#paywall"}}
-                <p class="gh-card-tag gh-card-tag-nd" style="color:#3366FF">REPORTE ESPECIAL DE NEXO DATA</p>
+                <p class="gh-card-tag gh-card-tag-nd" style="color:#3366FF">EXCLUSIVO NEXO DATA</p>
             {{else}}
                 {{#if primary_tag}}
                     <p class="gh-card-tag">{{primary_tag.name}}</p>
