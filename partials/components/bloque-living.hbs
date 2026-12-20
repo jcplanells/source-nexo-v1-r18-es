@@ -149,7 +149,8 @@
 
         <div class="grid-bloque-living">
 
-            {{#get "posts" filter="primary_tag:bienes-raices" limit="3" include="authors"}}
+            {{!-- v61: sin las notas que ya están arriba en la portada (#top1, #top2, #top3) --}}
+            {{#get "posts" filter="primary_tag:bienes-raices+tag:-[hash-top1,hash-top2,hash-top3]" limit="3" include="authors"}}
                 {{!-- Col 1: noticia grande --}}
                 {{#foreach posts}}
                     {{#if @first}}
