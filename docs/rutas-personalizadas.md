@@ -11,6 +11,7 @@ de tag de Ghost (`/tag/{slug}/`) solo muestran un tag, así que para que el
 |---|---|---|---|
 | `/agua-y-energia/` | `primary_tag:[agua,energia,logistica]` | `agua-energia.hbs` | `partials/components/bloque-agua-energia.hbs` (título y "ver más...") |
 | `/exclusivo-nexo-data/` | `tag:hash-paywall` (tag interno #paywall) | `nexo-data.hbs` | Menú de navegación (Ajustes → Navegación). No usar `/nexo-data/`: es la página de venta de Nexo Data |
+| `/expats/` | `tag:expats` | `tag-expats.hbs` (la misma de `/tag/expats/`) | Link corto de Nexo Expats (bio de Instagram @nexoexpats). Todo en inglés: ver «Notas en inglés» abajo |
 
 El filtro del channel debe coincidir con el filtro del `{{#get}}` del bloque. Si
 se añade o quita un tag en uno, hay que cambiarlo también en el otro.
@@ -63,3 +64,15 @@ Ejemplo para Economía y Finanzas:
   Las etiquetas para redes (og:title) siguen con el título del sitio.
 - Las notas siguen apareciendo también en sus páginas de tag individuales
   (`/tag/agua/`, `/tag/energia/`, `/tag/logistica/`); el channel no las reemplaza.
+
+## Notas en inglés (Nexo Expats, desde la v60)
+
+- Cada nota en inglés es un post aparte con los tags **Expats** (público, primario, slug `expats`)
+  y **#en** (interno, slug `hash-en`), y la plantilla **English** (`custom-english.hbs`), que se
+  elige en el editor: Post settings → Template.
+- `tag-expats.hbs` sirve `/tag/expats/` y el channel `/expats/`. Las dos plantillas en inglés cambian
+  el idioma del `<html>`, el menú y el pie con `{{#contentFor "html_lang"}}`, `"site_nav"` y
+  `"site_footer"` (los bloques están en `default.hbs`); usan `components/navigation-en` y
+  `components/footer-en`. Las tarjetas pasan a inglés con `{{> "post-card" lang="en"}}`.
+- La portada en español no muestra las notas con #en: «Las Últimas» y «Más leídas» de
+  `bloque-datos.hbs` y los «más leídas» de `post.hbs` filtran `tag:-hash-en`.

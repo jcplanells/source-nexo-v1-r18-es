@@ -1,0 +1,76 @@
+{{!< default}}
+{{!--
+    v60: página de Nexo Expats, todo en inglés. Ghost la usa sola para el tag público Expats
+    (/tag/expats/) y routes.yaml la reutiliza en el channel /expats/ (filter: tag:expats).
+    Las notas en inglés llevan los tags Expats y #en, y la plantilla de post "English"
+    (custom-english.hbs). Es el link de la bio de Instagram @nexoexpats.
+--}}
+{{#contentFor "html_lang"}}en{{/contentFor}}
+{{#contentFor "site_nav"}}{{> "components/navigation-en"}}{{/contentFor}}
+{{#contentFor "site_footer"}}{{> "components/footer-en"}}{{/contentFor}}
+{{!-- En /tag/expats/ el título lo pone Ghost (meta title del tag); el channel /expats/ no tiene metadatos propios --}}
+{{#contentFor "page_title"}}{{#is "tag"}}{{meta_title}}{{else}}Nexo Expats{{#if pagination.prev}} (page {{pagination.page}}){{/if}} | {{@site.title}}{{/is}}{{/contentFor}}
+{{!-- Los channels no reciben la clase tag-template ni los scripts de anuncios de las páginas de tag --}}
+{{#contentFor "body_class"}}{{^is "tag"}} tag-template{{/is}}{{/contentFor}}
+{{#contentFor "archive_ads"}}{{^is "tag"}}
+    {{> "ads/gpt-loader"}}
+    {{> "ads/archive"}}
+{{/is}}{{/contentFor}}
+
+<style>
+    .nx-expats-intro {
+        max-width: 720px;
+        margin: 12px 0 0;
+        font-size: 1.8rem;
+        line-height: 1.5;
+        color: var(--color-secondary-text);
+    }
+    .nx-expats-follow {
+        display: inline-block;
+        margin-top: 16px;
+        font-weight: 600;
+        color: var(--ghost-accent-color);
+        text-decoration: none;
+    }
+</style>
+
+<main class="gh-main gh-outer">
+
+    <section class="gh-archive gh-inner">
+        <div class="gh-archive-inner">
+            <header class="gh-archive-wrapper">
+                <h1 class="gh-article-title is-title">Nexo Expats</h1>
+                {{!-- La descripción sale de la del tag Expats en Ghost (igual en /tag/expats/ y en /expats/); si está vacía, este texto --}}
+                {{#get "tags" filter="slug:expats" limit="1" as |expatsTag|}}
+                    {{#foreach expatsTag}}
+                        <p class="nx-expats-intro">{{#if description}}{{description}}{{else}}Panama news, data and practical guides for expats, in English.{{/if}}</p>
+                    {{/foreach}}
+                {{/get}}
+                <a class="nx-expats-follow" href="https://www.instagram.com/nexoexpats/" target="_blank" rel="noopener">Follow @nexoexpats on Instagram →</a>
+            </header>
+        </div>
+    </section>
+
+    {{!-- Mismo listado que las páginas de tag (components/post-list, feed="archive"), con las tarjetas en inglés --}}
+    <section class="gh-container is-{{#match @custom.post_feed_style "List"}}list{{else}}grid{{/match}}{{#unless @custom.show_images_in_feed}} no-image{{/unless}} gh-outer">
+        <div class="gh-container-inner gh-inner">
+            <main class="gh-main">
+                <div class="gh-feed">
+                    {{#foreach posts}}
+                        {{#match @number 1}}
+                            {{> "post-card" lazyLoad=true showDate=true separator="__" sepColor="blue" lang="en"}}
+                        {{else match @number "<=" 3}}
+                            {{> "post-card" lazyLoad=true showDate=true separator="__" sepColor="green" lang="en"}}
+                        {{else}}
+                            {{> "post-card" lazyLoad=true showDate=true hideSep=true lang="en"}}
+                        {{/match}}
+                        {{#match @number 3}}
+                            {{> "components/banner-archive"}}
+                        {{/match}}
+                    {{/foreach}}
+                </div>
+            </main>
+        </div>
+    </section>
+
+</main>

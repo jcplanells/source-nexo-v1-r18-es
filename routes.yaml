@@ -14,6 +14,13 @@ routes:
     filter: tag:hash-paywall
     template: nexo-data
 
+  # Nexo Expats, en inglés: misma página que /tag/expats/ (plantilla tag-expats). Tema v60.
+  # Las notas conservan su link (/{slug}/); el channel solo las lista.
+  /expats/:
+    controller: channel
+    filter: tag:expats
+    template: tag-expats
+
 collections:
   /:
     permalink: /{slug}/

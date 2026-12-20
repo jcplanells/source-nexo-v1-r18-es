@@ -265,7 +265,8 @@
                     <button class="datos-tab" data-datos-tab="leidas">Más leídas</button>
                 </div>
                 <div class="datos-feed" id="datos-feed">
-                    {{#get "posts" filter="tag:-[hash-top1,hash-top2]" include="authors" limit="6" order="published_at desc"}}
+                    {{!-- v60: sin las notas en inglés (tag interno #en) --}}
+                    {{#get "posts" filter="tag:-[hash-top1,hash-top2,hash-en]" include="authors" limit="6" order="published_at desc"}}
                         {{#foreach posts}}
                             <a class="gh-card-link" href="{{url}}?utm_source=nexo&utm_medium=home&utm_campaign=las_ultimas">
                                 <div class="gh-card-wrapper">
@@ -323,7 +324,7 @@
                         return item.url.split('?')[0].replace(/\/$/, '').split('/').pop();
                     });
                     return fetch(GHOST_URL + '/ghost/api/content/posts/?key=' + GHOST_KEY +
-                        '&filter=' + encodeURIComponent('slug:[' + slugs.join(',') + ']') +
+                        '&filter=' + encodeURIComponent('slug:[' + slugs.join(',') + ']+tag:-hash-en') +
                         '&include=tags&fields=title,slug,url,feature_image,primary_tag,published_at&limit=6')
                         .then(function (r) { return r.json(); })
                         .then(function (ghost) {

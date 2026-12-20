@@ -245,7 +245,7 @@
                     return item.url.split('?')[0].replace(/\/$/, '').split('/').pop();
                 });
                 return fetch(GHOST_URL + '/ghost/api/content/posts/?key=' + GHOST_KEY +
-                    '&filter=' + encodeURIComponent('slug:[' + slugs.join(',') + ']') +
+                    '&filter=' + encodeURIComponent('slug:[' + slugs.join(',') + ']+tag:-hash-en') +
                     '&include=tags&fields=title,slug,url,feature_image,primary_tag,published_at&limit=6')
                     .then(function (r) { return r.json(); })
                     .then(function (ghost) {
@@ -307,7 +307,7 @@
 
                 var apiUrl = GHOST_URL + '/ghost/api/content/posts/' +
                     '?key=' + GHOST_KEY +
-                    '&filter=' + encodeURIComponent('slug:[' + slugs.join(',') + ']') +
+                    '&filter=' + encodeURIComponent('slug:[' + slugs.join(',') + ']+tag:-hash-en') +
                     '&include=tags' +
                     '&fields=title,slug,url,feature_image,custom_excerpt,excerpt,primary_tag,reading_time,published_at' +
                     '&limit=4';

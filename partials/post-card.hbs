@@ -25,7 +25,7 @@
                     <p class="gh-card-tag">{{primary_tag.name}}</p>
                 {{/if}}
             {{/has}}
-            <h3 class="gh-card-title is-title"><span class="post-time">{{date published_at format="h:mm a"}}</span> {{#if separator}}{{#has tag="#en-vivo"}}<span class="post-title-vivo" role="img" aria-label="En vivo"></span>{{else}}<strong class="post-title-sep{{#if sepColor}} post-title-sep-{{sepColor}}{{/if}}">{{separator}}</strong>{{/has}}{{else}}{{#unless hideSep}}—{{/unless}}{{/if}} {{title}}</h3>
+            <h3 class="gh-card-title is-title"><span class="post-time">{{#match lang "en"}}{{date published_at format="h:mm a" locale="en"}}{{else}}{{date published_at format="h:mm a"}}{{/match}}</span> {{#if separator}}{{#has tag="#en-vivo"}}<span class="post-title-vivo" role="img" aria-label="En vivo"></span>{{else}}<strong class="post-title-sep{{#if sepColor}} post-title-sep-{{sepColor}}{{/if}}">{{separator}}</strong>{{/has}}{{else}}{{#unless hideSep}}—{{/unless}}{{/if}} {{title}}</h3>
             {{#if custom_excerpt}}
                 <p class="gh-card-excerpt is-body">{{custom_excerpt}}</p>
             {{/if}}
@@ -43,9 +43,10 @@
                         {{/has}}
                     {{/unless}}
                     {{#if showDate}}
-                        <span class="gh-card-date" style="margin-right: 8px; font-size: 1.2rem; color: var(--color-secondary-text);">{{date published_at format="DD MMM YYYY • HH:mm"}}</span>
+                        <span class="gh-card-date" style="margin-right: 8px; font-size: 1.2rem; color: var(--color-secondary-text);">{{#match lang "en"}}{{date published_at format="MMM D, YYYY • h:mm A" locale="en"}}{{else}}{{date published_at format="DD MMM YYYY • HH:mm"}}{{/match}}</span>
                     {{/if}}
-                    <span class="gh-card-reading">{{reading_time minute="1 min de lectura" minutes="% min de lectura"}}</span>
+                    {{!-- v60: lang="en" (página de Expats y notas en inglés) --}}
+                    <span class="gh-card-reading">{{#match lang "en"}}{{reading_time minute="1 min read" minutes="% min read"}}{{else}}{{reading_time minute="1 min de lectura" minutes="% min de lectura"}}{{/match}}</span>
                 </footer>
             {{/unless}}
         </div>

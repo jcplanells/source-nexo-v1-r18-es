@@ -1,0 +1,217 @@
+{{!< default}}
+{{!--
+    v60: plantilla de post "English" para las notas de Nexo Expats (se elige en el editor de Ghost,
+    Post settings → Template → English). Mismo marco en inglés que tag-expats.hbs: idioma, encabezado,
+    fecha, tiempo de lectura y pie. Sin los CTA, encuesta, barra verde ni "más leídas" en español.
+    Las notas en inglés llevan los tags Expats (primario) y #en.
+--}}
+{{#contentFor "html_lang"}}en{{/contentFor}}
+{{#contentFor "site_nav"}}{{> "components/navigation-en"}}{{/contentFor}}
+{{#contentFor "site_footer"}}{{> "components/footer-en"}}{{/contentFor}}
+{{#post}}
+<script>window._nexoIsMember = {{#if @member}}true{{else}}false{{/if}};</script>
+<style>
+    .post-with-sidebar-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+    .post-sidebar {
+        padding-top: 48px;
+        padding-right: max(4vmin, 20px);
+    }
+    .post-sidebar-sticky {
+        position: sticky;
+        top: 24px;
+    }
+    .post-sidebar-inner {
+        padding-top: 24px;
+        border-top: 1px solid var(--color-border, #e0e0e0);
+    }
+    .post-sidebar-inner .gh-container-title {
+        margin-bottom: 16px;
+        font-size: 1.8rem;
+        color: var(--color-base, #000);
+    }
+    .post-sidebar-inner .gh-featured-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    @media (max-width: 1099px) {
+        .post-with-sidebar-wrap {
+            display: block;
+        }
+        .post-sidebar {
+            display: none;
+        }
+    }
+</style>
+<style>
+    .nx-en-follow {
+        margin: 48px auto 0;
+        padding: 28px 24px;
+        border-radius: 12px;
+        background: var(--color-lighter-gray, #f4f4f4);
+        text-align: center;
+    }
+    .nx-en-follow p {
+        margin: 0 0 14px;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+    .nx-en-follow a {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: var(--ghost-accent-color);
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+    }
+</style>
+
+<main class="gh-main">
+
+    <div class="post-with-sidebar-wrap">
+    <div class="post-article-col">
+    <article class="gh-article {{post_class}}">
+
+        <header class="gh-article-header gh-canvas">
+
+            {{> "feature-image"}}
+
+            {{#if primary_tag}}
+                <a class="gh-article-tag" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+            {{/if}}
+            <h1 class="gh-article-title is-title">{{title}}</h1>
+
+            {{#if custom_excerpt}}
+                <p class="gh-article-excerpt is-body">{{custom_excerpt}}</p>
+            {{/if}}
+
+            <div class="gh-article-meta">
+                <div class="gh-article-meta-wrapper">
+                    <div class="gh-article-meta-content">
+                        {{!-- Byline: se oculta para la cuenta genérica "Redacción nexo.la" (slug: nexo) --}}
+                        {{#match primary_author.slug "!=" "nexo"}}
+                            <address class="gh-article-meta-author">By {{#foreach authors}}<a href="{{url}}" rel="author">{{name}}</a>{{#unless @last}}, {{/unless}}{{/foreach}}</address>
+                            <span class="bull">—</span>
+                        {{/match}}
+                        <time class="gh-article-meta-date" datetime="{{date format='YYYY-MM-DD HH:mm'}}">{{date format='MMMM D, YYYY, h:mm A' locale='en'}}</time>
+                        {{#if reading_time}}
+                            <span class="gh-article-meta-length"><span class="bull">—</span> {{reading_time minute="1 min read" minutes="% min read"}}</span>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+
+            <div class="gh-share-row">
+                <a href="#/share" class="gh-share-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    Share
+                </a>
+                <a href="https://wa.me/?text={{url absolute='true'}}?utm_source=whatsapp&utm_medium=social&utm_campaign=share" class="gh-share-btn gh-share-btn--whatsapp" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    WhatsApp
+                </a>
+            </div>
+
+        </header>
+
+        <section class="gh-content gh-canvas is-body">
+            {{content}}
+        </section>
+
+        {{!-- v54: medición de notas restringidas por tier (Umami), igual que en post.hbs --}}
+        {{#match visibility "tiers"}}{{> "components/medicion-tier"}}{{/match}}
+        {{#match visibility "paid"}}{{> "components/medicion-tier"}}{{/match}}
+
+        {{> "components/banner-post-interior"}}
+        <script>
+        (function () {
+            var paragraphs = document.querySelectorAll('.gh-content p');
+            var bannerTarget = paragraphs[4] || paragraphs[paragraphs.length - 1];
+            var banner = document.getElementById('banner-post-interior-wrap');
+            if (banner && bannerTarget) {
+                banner.style.display = '';
+                bannerTarget.parentNode.insertBefore(banner, bannerTarget.nextSibling);
+            }
+        }());
+        </script>
+
+        <div class="gh-canvas">
+            <div class="nx-en-follow">
+                <p>Get Panama news for expats on Instagram</p>
+                <a href="https://www.instagram.com/nexoexpats/?utm_source=nexo&utm_medium=post&utm_campaign=expats" target="_blank" rel="noopener">Follow @nexoexpats</a>
+            </div>
+        </div>
+
+        {{!-- Anuncio fijo 300x250 solo en móvil (unidad "Articulo Movil", separada del responsivo del sidebar) --}}
+        <div class="gh-canvas" id="post-mobile-ad-wrap"></div>
+        <script>
+        (function () {
+            if (window.innerWidth >= 1100) return;
+            var wrap = document.getElementById('post-mobile-ad-wrap');
+            if (!wrap) return;
+            wrap.innerHTML = '<div style="margin:24px auto;max-width:300px;text-align:center;">' +
+                '<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" ' +
+                'data-ad-client="ca-pub-9061854370540184" data-ad-slot="4515734152"></ins></div>';
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+        }());
+        </script>
+
+    </article>
+    </div>{{!-- /.post-article-col --}}
+
+    <aside class="post-sidebar">
+        <div class="post-sidebar-sticky">
+            <div style="margin-bottom: 24px; display: flex; justify-content: center;">
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9061854370540184" crossorigin="anonymous"></script>
+                <div id="div-gpt-ad-sidebar-post-0" style="min-width: 160px; min-height: 200px;"></div>
+                <script>
+                (function () {
+                    if (window.innerWidth < 1100) return;
+                    googletag.cmd.push(function() { googletag.display('div-gpt-ad-sidebar-post-0'); });
+                }());
+                </script>
+            </div>
+            <div class="post-sidebar-inner">
+                <h2 class="gh-container-title">
+                    <span style="border-bottom: 3px solid var(--ghost-accent-color); padding-bottom: 9px;">Latest from Nexo Expats</span>
+                </h2>
+                <div class="gh-featured-feed">
+                    {{#get "posts" filter="tag:expats+id:-{{id}}" include="authors" limit="5" order="published_at desc" as |side|}}
+                        {{#foreach side}}
+                            {{> "post-card" lazyLoad=true hideMeta=true lang="en"}}
+                        {{/foreach}}
+                    {{/get}}
+                </div>
+            </div>
+        </div>
+    </aside>
+    </div>{{!-- /.post-with-sidebar-wrap --}}
+
+    {{#get "posts" include="authors" filter="tag:expats+id:-{{id}}" limit="4" order="published_at desc" as |next|}}
+        {{#if next}}
+            <section class="gh-container is-grid gh-outer">
+                <div class="gh-container-inner gh-inner">
+                    <h2 class="gh-container-title"><span style="border-bottom: 3px solid var(--ghost-accent-color); padding-bottom: 9px;">More from Nexo Expats</span></h2>
+                    <div class="gh-feed">
+                        {{#foreach next}}
+                            {{> "post-card" lazyLoad=true lang="en" utmSuffix="?utm_source=nexo&utm_medium=post&utm_campaign=expats_related"}}
+                        {{/foreach}}
+                    </div>
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
+
+    {{#if comments}}
+        <div class="gh-comments gh-canvas">
+            {{comments}}
+        </div>
+    {{/if}}
+</main>
+{{/post}}

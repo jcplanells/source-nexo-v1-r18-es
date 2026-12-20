@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}">
+{{!-- v60: las plantillas en inglés (tag-expats, custom-english) cambian idioma, menú y pie con
+     {{#contentFor "html_lang"}}, "site_nav" y "site_footer". El resto del sitio sigue igual. --}}
+<html lang="{{#block "html_lang"}}{{@site.locale}}{{/block}}">
 <head>
 
     {{!-- Basic meta - advanced meta is output with {{ghost_head}} below --}}
@@ -225,11 +227,11 @@
 
 <div class="gh-viewport">
     
-    {{> "components/navigation" navigationLayout=@custom.navigation_layout}}
+    {{#block "site_nav"}}{{> "components/navigation" navigationLayout=@custom.navigation_layout}}{{/block}}
 
     {{{body}}}
     
-    {{> "components/footer"}}
+    {{#block "site_footer"}}{{> "components/footer"}}{{/block}}
     
 </div>
 
@@ -245,6 +247,8 @@
 
 <script>
 (function () {
+    // v60: en las páginas en inglés (Nexo Expats) el portal de Ghost se queda en inglés.
+    if ((document.documentElement.lang || '').indexOf('en') === 0) return;
     var TRANSLATIONS = {
         'If you have an account, an email has been sent to': 'Si tienes una cuenta, se ha enviado un correo a',
         'Click the link inside or enter your code below.': 'Haz clic en el enlace o ingresa el código.',
