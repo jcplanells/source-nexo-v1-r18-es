@@ -43,15 +43,15 @@ Agrupar ese resultado por `bloque, espacio, pos` y dividir entre:
 - visitas a la home (`event_type = 1 AND url_path = '/'`) para el CTR de la cabecera;
 - eventos `portada-bloque-visto` del mismo bloque para el CTR de los bloques de abajo.
 
-## Recarga automática de la portada
+## Aviso de noticias nuevas (antes, recarga automática)
 
-La home se recarga sola cada 5 minutos (`default.hbs`). La recarga la hace un script que deja una marca en `sessionStorage`, y la página siguiente sabe que fue automática (`window.__nexoAutoRefresh`). En ese caso:
+La portada ya no se recarga sola. Cada 10 minutos, y solo con la pestaña a la vista, `partials/components/aviso-noticias-nuevas.hbs` pregunta a la Content API si hay una nota más nueva que la última que traía la página. Si la hay, muestra el botón "Hay noticias nuevas · Actualizar", y la página se recarga solo si el lector lo toca. Al volver a una pestaña abierta hace más de 10 minutos, revisa en ese momento.
 
-- Umami descarta la visita a la home gracias a `window.nexoUmamiBeforeSend`. **Requisito:** el script de Umami en Code Injection de Ghost debe llevar `data-before-send="nexoUmamiBeforeSend"`.
-- No se envían bloques vistos.
-- Cuando la persona vuelve a la pestaña o interactúa (toca, hace scroll o usa el teclado), se registra la visita y empieza a contar los bloques vistos con normalidad.
+- **Por qué:** AdSense no permite recargar una página con anuncios sin que el usuario lo pida (https://support.google.com/adsense/answer/1346295).
+- La recarga con el botón cuenta como visita normal en Umami y GA4, porque la pidió el lector.
+- `window.nexoUmamiBeforeSend` y el código de `window.__nexoAutoRefresh` en `medicion-portada.hbs` siguen en el tema, pero no actúan: nada marca ya una carga como automática.
 
-Antes de este cambio (hasta la subida de la versión con la recarga marcada), las pestañas abiertas inflaban las visitas a la home: usar visitas únicas (`COUNT(DISTINCT visit_id)`) como denominador para esos datos.
+**Al comparar datos:** hasta la v61 la portada se recargaba sola cada 5 minutos. Con este cambio bajarán las impresiones de anuncios de la portada que venían de esas recargas.
 
 ## Widget del Canal de Panamá
 

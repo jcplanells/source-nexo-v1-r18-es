@@ -1,0 +1,71 @@
+{{!-- Aviso «Hay noticias nuevas · Actualizar» en la portada. Reemplaza la recarga automática de 5 min:
+      la página solo se recarga si el lector toca el botón (AdSense no permite recargar sin que lo pida).
+      Cada 10 min, y solo con la pestaña a la vista, pregunta a la Content API si hay una nota más nueva
+      que la última que traía la portada al cargar. Ver docs/medicion-portada.md --}}
+{{#get "posts" filter="tag:-hash-en" limit="1" order="published_at desc"}}
+{{#foreach posts}}
+<style>
+    .aviso-nuevas {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 900;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 999px;
+        background: #111;
+        color: #fff;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+    }
+    .aviso-nuevas[hidden] { display: none; }
+    .aviso-nuevas b { color: #34cc03; font-weight: 500; }
+    .aviso-nuevas:focus-visible { outline: 3px solid #34cc03; outline-offset: 2px; }
+</style>
+<div role="status">
+    <button type="button" class="aviso-nuevas" id="aviso-nuevas" data-ultima="{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}" hidden>Hay noticias nuevas · <b>Actualizar</b></button>
+</div>
+<script>
+(function () {
+    var ESPERA = 600000; // 10 min
+    var boton = document.getElementById('aviso-nuevas');
+    if (!boton || !window.fetch) return;
+    var ultima = new Date(boton.getAttribute('data-ultima')).getTime();
+    if (isNaN(ultima)) return;
+    var revisado = Date.now();
+
+    boton.addEventListener('click', function () {
+        window.scrollTo(0, 0);
+        location.reload();
+    });
+
+    function revisar() {
+        if (!boton.hidden || document.visibilityState !== 'visible' || Date.now() - revisado < ESPERA) return;
+        var keyEl = document.querySelector('script[data-key]');
+        var key = keyEl && keyEl.getAttribute('data-key');
+        if (!key) return;
+        revisado = Date.now();
+        fetch(location.origin + '/ghost/api/content/posts/?key=' + encodeURIComponent(key) +
+            '&limit=1&fields=id,published_at&order=' + encodeURIComponent('published_at desc') +
+            '&filter=' + encodeURIComponent('tag:-hash-en'))
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                var nota = d && d.posts && d.posts[0];
+                // 1 s de margen: la fecha de la portada no trae milisegundos
+                if (nota && new Date(nota.published_at).getTime() - ultima >= 1000) boton.hidden = false;
+            })
+            .catch(function () {});
+    }
+
+    // Revisa cada minuto si ya tocaba; al volver a la pestaña, revisa en ese momento.
+    setInterval(revisar, 60000);
+    document.addEventListener('visibilitychange', revisar);
+}());
+</script>
+{{/foreach}}
+{{/get}}
