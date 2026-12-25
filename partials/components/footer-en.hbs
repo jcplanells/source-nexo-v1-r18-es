@@ -8,12 +8,16 @@
             Write to us at info@nexo.la
         </div>
 
-        <div class="gh-footer-privacy" style="text-align:center; width:100%; margin-bottom: 10px;">
+        {{!-- v63: sin la clase gh-footer-privacy a propósito: el script del code injection de Ghost busca esa
+             clase para agregar «Cómo usamos la IA», y aquí ya va el enlace en inglés. --}}
+        <div class="nx-en-footer-links" style="text-align:center; width:100%; margin-bottom: 10px;">
             <a href="https://www.instagram.com/nexoexpats/" target="_blank" rel="noopener" style="border-bottom: 1px solid var(--ghost-accent-color); text-decoration: none; padding-bottom: 2px;">Instagram @nexoexpats</a>
             &nbsp;·&nbsp;
             <a href="{{@site.url}}" style="border-bottom: 1px solid var(--ghost-accent-color); text-decoration: none; padding-bottom: 2px;">nexo.la in Spanish</a>
             &nbsp;·&nbsp;
             <a href="https://nexo.la/politica-de-privacidad-nexo-la/" style="border-bottom: 1px solid var(--ghost-accent-color); text-decoration: none; padding-bottom: 2px;">Privacy policy</a>
+            &nbsp;·&nbsp;
+            <a href="https://nexo.la/how-we-use-ai/" style="border-bottom: 1px solid var(--ghost-accent-color); text-decoration: none; padding-bottom: 2px;">How we use AI</a>
         </div>
 
         <div class="gh-footer-copyright" style="text-align:center; width:100%;">
@@ -22,3 +26,17 @@
 
     </div>
 </footer>
+{{!-- v63: crédito de foto en inglés. El code injection de Ghost cambia «Photo by X on Unsplash» por «Crédito: X / Unsplash»;
+     este script corre antes (se registra primero) y deja «Credit: X / Unsplash», que el otro ya no toca. --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('figcaption, .kg-image-card-caption').forEach(function (pie) {
+        var texto = pie.textContent || '';
+        if (/photo by/i.test(texto) && /unsplash/i.test(texto)) {
+            pie.innerHTML = pie.innerHTML.replace(/photo by\s+/i, 'Credit: ').replace(/\s+on unsplash/i, ' / Unsplash');
+        } else if (/^\s*Crédito:/.test(texto)) {
+            pie.innerHTML = pie.innerHTML.replace('Crédito:', 'Credit:');
+        }
+    });
+});
+</script>

@@ -74,5 +74,7 @@ Ejemplo para Economía y Finanzas:
   el idioma del `<html>`, el menú y el pie con `{{#contentFor "html_lang"}}`, `"site_nav"` y
   `"site_footer"` (los bloques están en `default.hbs`); usan `components/navigation-en` y
   `components/footer-en`. Las tarjetas pasan a inglés con `{{> "post-card" lang="en"}}`.
+- v63: el menú en inglés lleva «Subscribe» (`opt.nexo.la/expats-newsletter`, formulario de Mautic) y el pie, «How we use AI». El pie no usa
+  la clase `gh-footer-privacy` a propósito: el code injection de Ghost agrega ahí «Cómo usamos la IA».
 - La portada en español no muestra las notas con #en: «Las Últimas» y «Más leídas» de
   `bloque-datos.hbs` y los «más leídas» de `post.hbs` filtran `tag:-hash-en`.

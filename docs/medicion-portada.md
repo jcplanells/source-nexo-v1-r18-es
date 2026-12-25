@@ -48,6 +48,7 @@ Agrupar ese resultado por `bloque, espacio, pos` y dividir entre:
 La portada ya no se recarga sola. Cada 10 minutos, y solo con la pestaña a la vista, `partials/components/aviso-noticias-nuevas.hbs` pregunta a la Content API si hay una nota más nueva que la última que traía la página. Si la hay, muestra el botón "Hay noticias nuevas · Actualizar", y la página se recarga solo si el lector lo toca. Al volver a una pestaña abierta hace más de 10 minutos, revisa en ese momento.
 
 - **Por qué:** AdSense no permite recargar una página con anuncios sin que el usuario lo pida (https://support.google.com/adsense/answer/1346295).
+- En celular (hasta 767 px), después de la recarga la página baja hasta la nota más nueva y la resalta (v63). En escritorio queda arriba.
 - La recarga con el botón cuenta como visita normal en Umami y GA4, porque la pidió el lector.
 - `window.nexoUmamiBeforeSend` y el código de `window.__nexoAutoRefresh` en `medicion-portada.hbs` siguen en el tema, pero no actúan: nada marca ya una carga como automática.
 

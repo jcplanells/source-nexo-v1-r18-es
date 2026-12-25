@@ -1,0 +1,136 @@
+{{!-- v63: en las notas con el tag #en-vivo, la lista «Minuto a minuto» (.nexo-mam, la arma vivo.py) se pone
+      al día sola cada 90 segundos, sin recargar la página. Se incluye desde default.hbs.
+      - Pide la misma nota al servidor y pasa a la página solo las entradas nuevas o corregidas. Los anuncios,
+        el widget y el resto de la nota no se tocan. También pone al día el párrafo «Actualizado a las…».
+      - Solo con la pestaña a la vista; al volver a ella, revisa en ese momento si ya pasaron 90 s.
+      - Si el lector va leyendo más abajo, se compensa el scroll para que el texto no se le mueva.
+      - Cuando la nota pierde el tag #en-vivo (vivo.py --cerrar), trae los últimos cambios y deja de preguntar. --}}
+<script id="nexo-vivo-auto">
+(function () {
+    var ESPERA = 90000; // 90 s
+    var lista = document.querySelector('.gh-content .nexo-mam');
+    if (!lista || !window.fetch || !window.DOMParser) return;
+    var revisado = Date.now(), pidiendo = false, reloj;
+
+    function hijos(caja) {
+        return [].filter.call(caja.children, function (n) { return n.classList.contains('nexo-mam-e'); });
+    }
+    function entradas(caja) { return [].slice.call(caja.querySelectorAll('.nexo-mam-e')); }
+    function parrafoHora(doc) {
+        return [].filter.call(doc.querySelectorAll('.gh-content > p'), function (p) {
+            var s = p.firstElementChild;
+            return s && s.tagName === 'STRONG' && /^Actualizado a las/.test(s.textContent);
+        })[0];
+    }
+    function copiar(viejo, nuevo) {
+        if (viejo && nuevo && viejo.innerHTML !== nuevo.innerHTML) viejo.innerHTML = nuevo.innerHTML;
+    }
+    // Los tuits ya dibujados no se comparan: X cambia su HTML al mostrarlos.
+    function ponerAlDia(viejo, nuevo) {
+        copiar(viejo.querySelector('.nexo-mam-h'), nuevo.querySelector('.nexo-mam-h'));
+        copiar(viejo.querySelector('.nexo-mam-t'), nuevo.querySelector('.nexo-mam-t'));
+        viejo.className = nuevo.className;
+        var tv = viejo.querySelector('.nexo-mam-x'), tn = nuevo.querySelector('.nexo-mam-x');
+        if (tv && !tn) tv.remove();
+        if (!tv && tn) viejo.appendChild(document.importNode(tn, true));
+    }
+    // Deja en "caja" las entradas de "nuevas", en ese orden, moviendo solo lo que haga falta.
+    function ordenar(caja, nuevas, porId, final) {
+        var cursor = hijos(caja)[0] || final;
+        nuevas.forEach(function (n) {
+            var e = porId[n.id];
+            if (e) ponerAlDia(e, n);
+            else e = porId[n.id] = document.importNode(n, true);
+            if (e === cursor) {
+                cursor = e.nextElementSibling;
+            } else {
+                caja.insertBefore(e, cursor || null);
+            }
+        });
+    }
+    function aplicar(fresca, doc) {
+        var porId = {}, siguen = {};
+        entradas(lista).forEach(function (e) { porId[e.id] = e; });
+        entradas(fresca).forEach(function (e) { siguen[e.id] = true; });
+
+        var plegadas = lista.querySelector('details'), plegadasN = fresca.querySelector('details');
+        if (plegadasN && !plegadas) {
+            plegadas = document.importNode(plegadasN, false);
+            plegadas.appendChild(document.importNode(plegadasN.querySelector('summary'), true));
+            lista.appendChild(plegadas);
+        }
+        // Las borradas salen antes de ordenar, para que no queden de referencia
+        Object.keys(porId).forEach(function (id) {
+            if (!siguen[id]) { porId[id].remove(); delete porId[id]; }
+        });
+        ordenar(lista, hijos(fresca), porId, plegadas);
+        if (plegadasN) {
+            copiar(plegadas.querySelector('summary'), plegadasN.querySelector('summary'));
+            ordenar(plegadas, hijos(plegadasN), porId, null);
+        } else if (plegadas) {
+            plegadas.remove();
+        }
+        copiar(parrafoHora(document), parrafoHora(doc));
+    }
+    // Lo primero que el lector tiene a la vista dentro de la nota; sirve de punto fijo.
+    function puntoFijo() {
+        var nota = document.querySelector('.gh-content');
+        var piezas = entradas(lista).concat([].slice.call(nota.children));
+        return piezas.filter(function (n) {
+            var r = n.getBoundingClientRect();
+            return n !== lista && r.height > 0 && r.top >= 0 && r.top < window.innerHeight;
+        }).sort(function (a, b) {
+            return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+        })[0];
+    }
+    function sinMover(cambio) {
+        var raiz = document.documentElement;
+        // Con el inicio de la lista a la vista no se compensa: la entrada nueva debe verse.
+        var fijo = lista.getBoundingClientRect().top < 0 ? puntoFijo() : null;
+        var antes = fijo && fijo.getBoundingClientRect().top;
+        raiz.style.overflowAnchor = 'none'; // que el navegador no compense también
+        cambio();
+        if (fijo && fijo.isConnected) {
+            window.scrollBy({ top: fijo.getBoundingClientRect().top - antes, left: 0, behavior: 'instant' });
+        }
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () { raiz.style.overflowAnchor = ''; });
+        });
+    }
+    function dibujarTuits() {
+        if (!lista.querySelector('blockquote.twitter-tweet')) return;
+        if (window.twttr && window.twttr.widgets) { window.twttr.widgets.load(lista); return; }
+        if (document.querySelector('script[src*="platform.twitter.com/widgets.js"]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://platform.twitter.com/widgets.js';
+        document.body.appendChild(s);
+    }
+    function terminar() {
+        clearInterval(reloj);
+        document.removeEventListener('visibilitychange', revisar);
+    }
+    function revisar() {
+        if (pidiendo || document.visibilityState !== 'visible' || Date.now() - revisado < ESPERA) return;
+        pidiendo = true;
+        revisado = Date.now();
+        fetch(location.pathname, { cache: 'no-store', credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.text() : null; })
+            .then(function (html) {
+                if (!html) return;
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var fresca = doc.querySelector('.gh-content .nexo-mam');
+                if (fresca && entradas(fresca).length) {
+                    sinMover(function () { aplicar(fresca, doc); });
+                    dibujarTuits();
+                }
+                if (doc.querySelector('.gh-content') && !doc.getElementById('nexo-vivo-auto')) terminar();
+            })
+            .catch(function () {})
+            .then(function () { pidiendo = false; });
+    }
+    // Mira cada 5 s si ya tocaba; así el ritmo es de 90 s también después de volver a la pestaña.
+    reloj = setInterval(revisar, 5000);
+    document.addEventListener('visibilitychange', revisar);
+}());
+</script>

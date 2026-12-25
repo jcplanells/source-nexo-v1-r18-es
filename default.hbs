@@ -219,6 +219,9 @@
 {{!-- Scripts - handle responsive videos, infinite scroll, and navigation dropdowns --}}
 <script src="{{asset "built/source.js"}}"></script>
 
+{{!-- v63: las notas en vivo ponen al día su «Minuto a minuto» cada 90 s, sin recargar --}}
+{{#is "post"}}{{#post}}{{#has tag="#en-vivo"}}{{> "components/actualizar-en-vivo"}}{{/has}}{{/post}}{{/is}}
+
 {{!-- Ghost outputs required functional scripts with this tag, it should always be the last thing before the closing body tag --}}
 {{ghost_foot}}
 

@@ -1,7 +1,8 @@
 {{!-- Aviso «Hay noticias nuevas · Actualizar» en la portada. Reemplaza la recarga automática de 5 min:
       la página solo se recarga si el lector toca el botón (AdSense no permite recargar sin que lo pida).
       Cada 10 min, y solo con la pestaña a la vista, pregunta a la Content API si hay una nota más nueva
-      que la última que traía la portada al cargar. Ver docs/medicion-portada.md --}}
+      que la última que traía la portada al cargar. Ver docs/medicion-portada.md
+      v63: en celular, después de tocar el botón la página baja hasta la nota más nueva y la resalta. --}}
 {{#get "posts" filter="tag:-hash-en" limit="1" order="published_at desc"}}
 {{#foreach posts}}
 <style>
@@ -25,24 +26,73 @@
     }
     .aviso-nuevas[hidden] { display: none; }
     .aviso-nuevas b { color: #34cc03; font-weight: 500; }
+    .aviso-nuevas-destino { animation: aviso-nuevas-destino 3s ease-out; }
+    @keyframes aviso-nuevas-destino {
+        0%, 50% { box-shadow: 0 0 0 6px rgba(52, 204, 3, .45); }
+        100% { box-shadow: 0 0 0 6px rgba(52, 204, 3, 0); }
+    }
     .aviso-nuevas:focus-visible { outline: 3px solid #34cc03; outline-offset: 2px; }
 </style>
 <div role="status">
-    <button type="button" class="aviso-nuevas" id="aviso-nuevas" data-ultima="{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}" hidden>Hay noticias nuevas · <b>Actualizar</b></button>
+    <button type="button" class="aviso-nuevas" id="aviso-nuevas" data-slug="{{slug}}" data-ultima="{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}" hidden>Hay noticias nuevas · <b>Actualizar</b></button>
 </div>
 <script>
 (function () {
     var ESPERA = 600000; // 10 min
+    var CLAVE = 'nexo-aviso-ir';
     var boton = document.getElementById('aviso-nuevas');
+    irANota();
     if (!boton || !window.fetch) return;
     var ultima = new Date(boton.getAttribute('data-ultima')).getTime();
     if (isNaN(ultima)) return;
     var revisado = Date.now();
 
     boton.addEventListener('click', function () {
+        try {
+            if (window.matchMedia('(max-width: 767px)').matches) {
+                sessionStorage.setItem(CLAVE, String(Date.now()));
+                if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            }
+        } catch (e) {}
         window.scrollTo(0, 0);
         location.reload();
     });
+
+    // Tras la recarga: busca la nota más nueva en la portada (la primera vez que aparece a la vista) y baja hasta ella.
+    function irANota() {
+        var marca = null;
+        try { marca = sessionStorage.getItem(CLAVE); sessionStorage.removeItem(CLAVE); } catch (e) {}
+        if (!boton || !marca || Date.now() - Number(marca) > 60000) return;
+        var ruta = '/' + boton.getAttribute('data-slug') + '/';
+        var enlace = [].filter.call(document.querySelectorAll('.gh-viewport a[href]'), function (a) {
+            return a.pathname === ruta && a.getClientRects().length > 0;
+        })[0];
+        if (!enlace) {
+            if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+            return;
+        }
+        var tarjeta = enlace.closest('article') || enlace;
+        var suelto = false;
+        function soltar() { suelto = true; }
+        ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+            window.addEventListener(ev, soltar, { once: true, passive: true });
+        });
+        function bajar() {
+            if (!suelto) tarjeta.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+        bajar();
+        tarjeta.classList.add('aviso-nuevas-destino');
+        // Las imágenes y los anuncios de arriba pueden correr la página: se corrige mientras el lector no la mueva.
+        window.addEventListener('load', function () {
+            bajar();
+            setTimeout(bajar, 1000);
+            setTimeout(function () {
+                bajar();
+                soltar();
+                if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+            }, 2500);
+        });
+    }
 
     function revisar() {
         if (!boton.hidden || document.visibilityState !== 'visible' || Date.now() - revisado < ESPERA) return;
