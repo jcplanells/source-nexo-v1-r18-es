@@ -215,7 +215,7 @@
 
         <div class="grid-bloque-datos">
 
-            {{#get "posts" filter="tag:datos" limit="3" include="authors"}}
+            {{#get "posts" filter="tag:datos+tag:-[hash-top1,hash-top2,hash-top3]" limit="3" include="authors"}}
                 {{!-- Col 1: noticia grande --}}
                 {{#foreach posts}}
                     {{#if @first}}
@@ -265,8 +265,8 @@
                     <button class="datos-tab" data-datos-tab="leidas">Más leídas</button>
                 </div>
                 <div class="datos-feed" id="datos-feed">
-                    {{!-- v60: sin las notas en inglés (tag interno #en) --}}
-                    {{#get "posts" filter="tag:-[hash-top1,hash-top2,hash-en]" include="authors" limit="6" order="published_at desc"}}
+                    {{!-- v64: todas las últimas, también #top1, #top2 y #top3; solo sin las notas en inglés (#en) --}}
+                    {{#get "posts" filter="tag:-hash-en" include="authors" limit="6" order="published_at desc"}}
                         {{#foreach posts}}
                             <a class="gh-card-link" href="{{url}}?utm_source=nexo&utm_medium=home&utm_campaign=las_ultimas">
                                 <div class="gh-card-wrapper">

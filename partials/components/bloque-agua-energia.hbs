@@ -202,7 +202,7 @@
         </h2>
 
         <div class="grid-bloque-agua-energia">
-            {{#get "posts" filter="primary_tag:[agua,energia,logistica]" limit="5" include="authors"}}
+            {{#get "posts" filter="primary_tag:[agua,energia,logistica]+tag:-[hash-top1,hash-top2,hash-top3]" limit="5" include="authors"}}
                 {{!-- Noticia destacada: primera entrada, ocupa columnas 1-2; debajo, CTA del newsletter --}}
                 <div class="col-agua-energia-principal">
                     {{#foreach posts}}

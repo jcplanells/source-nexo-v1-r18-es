@@ -121,7 +121,7 @@
 
         <div class="grid-bloque-emprendimiento">
 
-            {{#get "posts" filter="primary_tag:[emprendimiento,empleos,empleo]" limit="3" include="authors"}}
+            {{#get "posts" filter="primary_tag:[emprendimiento,empleos,empleo]+tag:-[hash-top1,hash-top2,hash-top3]" limit="3" include="authors"}}
                 {{!-- Col 1: noticia grande --}}
                 {{#foreach posts}}
                     {{#if @first}}

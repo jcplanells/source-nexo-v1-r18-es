@@ -76,7 +76,7 @@
         </h2>
         <div class="grid-bloque-empresas">
             {{!-- Las 3 notas más recientes de empresas por fecha de publicación, sean featured o no. --}}
-            {{#get "posts" filter="primary_tag:empresas" order="published_at desc" limit="3" include="tags,authors"}}
+            {{#get "posts" filter="primary_tag:empresas+tag:-[hash-top1,hash-top2,hash-top3]" order="published_at desc" limit="3" include="tags,authors"}}
                 {{#foreach posts}}
                     {{#if @first}}
                         {{> "components/card-empresa" esNota=false}}

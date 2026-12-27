@@ -74,7 +74,7 @@
                 </span>
             </h2>
             <div class="grid-bloque-tecnologia">
-                {{#get "posts" filter="primary_tag:tecnologia" limit="3" include="authors"}}
+                {{#get "posts" filter="primary_tag:tecnologia+tag:-[hash-top1,hash-top2,hash-top3]" limit="3" include="authors"}}
                     {{#foreach posts}}
                         <article class="card-bloque-tecnologia{{#unless @first}} is-nota{{/unless}}">
                             {{#if feature_image}}

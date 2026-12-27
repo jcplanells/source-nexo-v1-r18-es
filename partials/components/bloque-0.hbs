@@ -59,7 +59,7 @@
             </span>
         </h2>
         <div class="grid-bloque-0">
-            {{#get "posts" filter=(concat "tag:" @custom.bloque_0_tag) limit=@custom.bloque_0_cantidad include="tags,authors"}}
+            {{#get "posts" filter=(concat "tag:" @custom.bloque_0_tag "+tag:-[hash-top1,hash-top2,hash-top3]") limit=@custom.bloque_0_cantidad include="tags,authors"}}
                 {{#foreach posts}}
                     <article class="card-bloque-0">
                         {{#if feature_image}}
