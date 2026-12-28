@@ -2113,6 +2113,14 @@ html[lang="en"] .gh-article-excerpt::before {
     color: var(--ghost-accent-color);
 }
 
+/* v65: aviso de contenido hecho con IA (tag interno #ai-generated) */
+.gh-article-ai-note {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    color: var(--color-secondary-text);
+}
+
 .gh-article-image {
     grid-column: wide;
     margin-top: 40px;

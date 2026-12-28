@@ -1,0 +1,5 @@
+{{!-- v65: aviso de contenido hecho con IA. Solo sale si la nota lleva el tag interno #ai-generated
+     (slug hash-ai-generated); no depende del autor. en=true da el texto en inglés. --}}
+{{#has tag="#ai-generated"}}
+    <p class="gh-article-ai-note">{{#if en}}Content produced using artificial intelligence{{else}}Contenido elaborado con inteligencia artificial{{/if}}</p>
+{{/has}}

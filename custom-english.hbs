@@ -94,16 +94,17 @@
             <div class="gh-article-meta">
                 <div class="gh-article-meta-wrapper">
                     <div class="gh-article-meta-content">
-                        {{!-- Byline: se oculta para la cuenta genérica "Redacción nexo.la" (slug: nexo) --}}
-                        {{#match primary_author.slug "!=" "nexo"}}
+                        {{!-- v65: firma siempre visible, también "Redacción nexo.la", enlazada a la página de perfil. --}}
+                        {{#if primary_author}}
                             <address class="gh-article-meta-author">By {{#foreach authors}}<a href="{{url}}" rel="author">{{name}}</a>{{#unless @last}}, {{/unless}}{{/foreach}}</address>
                             <span class="bull">—</span>
-                        {{/match}}
+                        {{/if}}
                         <time class="gh-article-meta-date" datetime="{{date format='YYYY-MM-DD HH:mm'}}">{{date format='MMMM D, YYYY, h:mm A' locale='en'}}</time>
                         {{#if reading_time}}
                             <span class="gh-article-meta-length"><span class="bull">—</span> {{reading_time minute="1 min read" minutes="% min read"}}</span>
                         {{/if}}
                     </div>
+                    {{> "components/aviso-ia" en=true}}
                 </div>
             </div>
 

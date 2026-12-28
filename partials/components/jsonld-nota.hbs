@@ -1,0 +1,31 @@
+{{!-- v65: datos estructurados de las notas, en el HTML del servidor. Reemplaza al "Article" de Ghost
+     (default.hbs lo apaga en las notas con {{ghost_head exclude="schema"}}), que marca a todos los
+     autores como Person, también a "Redacción nexo.la".
+     tipo="NewsArticle" para las notas; tipo="LiveBlogPosting" para las que llevan #en-vivo:
+     coverageStartTime es la hora de publicación y, al quitar el tag, la nota vuelve a ser NewsArticle. --}}
+<script type="application/ld+json" data-nexo-ld="tema">
+{
+    "@context": "https://schema.org",
+    "@type": "{{tipo}}",
+    "mainEntityOfPage": "{{url absolute="true"}}",
+    "url": "{{url absolute="true"}}",
+    "headline": {{#if meta_title}}{{json meta_title}}{{else}}{{json title}}{{/if}},{{#if excerpt}}
+    "description": {{json excerpt}},{{/if}}{{#if feature_image}}
+    "image": {{json (img_url feature_image size="xl" absolute="true")}},{{/if}}
+    "datePublished": "{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}",
+    "dateModified": "{{date updated_at format="YYYY-MM-DDTHH:mm:ssZ"}}",{{#match tipo "LiveBlogPosting"}}
+    "coverageStartTime": "{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}",{{/match}}{{#if primary_tag}}
+    "articleSection": {{json primary_tag.name}},{{/if}}{{#if tags}}
+    "keywords": [{{#foreach tags}}{{json name}}{{#unless @last}}, {{/unless}}{{/foreach}}],{{/if}}
+    "author": {{> "components/jsonld-autores"}},
+    "publisher": {
+        "@type": "Organization",
+        "name": {{json @site.title}},
+        "url": "{{@site.url}}/"{{#if @site.logo}},
+        "logo": {
+            "@type": "ImageObject",
+            "url": {{json @site.logo}}
+        }{{/if}}
+    }
+}
+</script>

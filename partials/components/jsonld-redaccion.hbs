@@ -1,0 +1,17 @@
+{{!-- v65: página de perfil de la cuenta colectiva "Redacción nexo.la" (slug: nexo). Ghost la marca como
+     Person; aquí va como Organization, igual que en las notas. La llama author.hbs. --}}
+<script type="application/ld+json" data-nexo-ld="tema">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{json name}},
+    "url": "{{url absolute="true"}}",
+    "mainEntityOfPage": "{{url absolute="true"}}"{{#if bio}},
+    "description": {{json bio}}{{/if}},
+    "parentOrganization": {
+        "@type": "Organization",
+        "name": {{json @site.title}},
+        "url": "{{@site.url}}/"
+    }
+}
+</script>

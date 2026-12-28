@@ -4,6 +4,8 @@
 <main class="gh-main gh-outer">
 
     {{#author}}
+        {{!-- v65: default.hbs lo pone en el <head> en lugar del Person de Ghost --}}
+        {{#match slug "nexo"}}{{#contentFor "jsonld_perfil"}}{{> "components/jsonld-redaccion"}}{{/contentFor}}{{/match}}
         <section class="gh-archive{{#if @custom.show_publication_info_sidebar}} has-sidebar{{/if}} gh-inner">
             <div class="gh-archive-inner">
                 <div class="gh-archive-wrapper">

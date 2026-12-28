@@ -1,0 +1,15 @@
+{{!-- v65: autores de la nota para los datos estructurados (se usa dentro de {{#post}}).
+     Un objeto por autor, en el mismo orden de la firma visible. La cuenta colectiva
+     "Redacción nexo.la" (slug: nexo) es Organization; el resto, Person.
+     {{json}} es el ayudante de Ghost que deja el texto escapado para JSON.
+     sameAs empieza con la página de perfil para que las comas cuadren siempre. --}}
+[{{#foreach authors}}
+    {
+        "@type": {{#match slug "nexo"}}"Organization"{{else}}"Person"{{/match}},
+        "name": {{json name}},
+        "url": "{{url absolute="true"}}"{{#if profile_image}},
+        "image": {{json profile_image}}{{/if}}{{#if bio}},
+        "description": {{json bio}}{{/if}},
+        "sameAs": ["{{url absolute="true"}}"{{#if website}}{{#match website "!=" @site.url}}, {{json website}}{{/match}}{{/if}}{{#if twitter}}, "{{social_url type="twitter"}}"{{/if}}{{#if facebook}}, "{{social_url type="facebook"}}"{{/if}}{{#if linkedin}}, "{{social_url type="linkedin"}}"{{/if}}{{#if instagram}}, "{{social_url type="instagram"}}"{{/if}}{{#if bluesky}}, "{{social_url type="bluesky"}}"{{/if}}{{#if threads}}, "{{social_url type="threads"}}"{{/if}}{{#if youtube}}, "{{social_url type="youtube"}}"{{/if}}{{#if tiktok}}, "{{social_url type="tiktok"}}"{{/if}}{{#if mastodon}}, "{{social_url type="mastodon"}}"{{/if}}]
+    }{{#unless @last}},{{/unless}}{{/foreach}}
+]
