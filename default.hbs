@@ -159,7 +159,18 @@
             {{ghost_head exclude="schema"}}
             {{{block "jsonld_perfil"}}}
         {{else}}
-            {{ghost_head}}
+            {{!-- v66: en las páginas fijas firmadas por "Redacción nexo.la" (/about/, /ia/...) Ghost la marca como
+                 Person; el tema la pone como Organization, igual que en las notas y en su perfil. --}}
+            {{#is "page"}}
+                {{#match post.primary_author.slug "nexo"}}
+                    {{ghost_head exclude="schema"}}
+                    {{#post}}{{> "components/jsonld-nota" tipo="Article"}}{{/post}}
+                {{else}}
+                    {{ghost_head}}
+                {{/match}}
+            {{else}}
+                {{ghost_head}}
+            {{/is}}
         {{/match}}
     {{/is}}
 

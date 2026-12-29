@@ -1,17 +1,34 @@
-{{!-- v65: página de perfil de la cuenta colectiva "Redacción nexo.la" (slug: nexo). Ghost la marca como
-     Person; aquí va como Organization, igual que en las notas. La llama author.hbs. --}}
+{{!-- v66: página de perfil de la cuenta colectiva "Redacción nexo.la" (slug: nexo). Ghost la marca como
+     Person; aquí va como ProfilePage cuya entidad principal es una Organization, igual que en las notas.
+     La llama author.hbs. Nombre, biografía, foto y redes salen de la ficha del autor en Ghost; el logo,
+     de Ajustes → Diseño. LinkedIn va primero y con respaldo fijo para que las comas de sameAs cuadren siempre.
+     Van fijos, porque Ghost no los guarda: la empresa operadora, la definición aprobada y la directora editorial. --}}
 <script type="application/ld+json" data-nexo-ld="tema">
 {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": {{json name}},
+    "@type": "ProfilePage",
     "url": "{{url absolute="true"}}",
-    "mainEntityOfPage": "{{url absolute="true"}}"{{#if bio}},
-    "description": {{json bio}}{{/if}},
-    "parentOrganization": {
+    "mainEntity": {
         "@type": "Organization",
-        "name": {{json @site.title}},
-        "url": "{{@site.url}}/"
+        "name": {{json name}},
+        "url": "{{url absolute="true"}}"{{#if bio}},
+        "description": {{json bio}}{{/if}}{{#if @site.logo}},
+        "logo": {{json @site.logo}}{{/if}}{{#if profile_image}},
+        "image": {{json profile_image}}{{/if}},
+        "sameAs": [{{#if linkedin}}"{{social_url type="linkedin"}}"{{else}}"https://www.linkedin.com/company/nexolatam/"{{/if}}{{#if website}}{{#match website "!=" @site.url}}, {{json website}}{{/match}}{{/if}}{{#if twitter}}, "{{social_url type="twitter"}}"{{/if}}{{#if facebook}}, "{{social_url type="facebook"}}"{{/if}}{{#if instagram}}, "{{social_url type="instagram"}}"{{/if}}{{#if bluesky}}, "{{social_url type="bluesky"}}"{{/if}}{{#if threads}}, "{{social_url type="threads"}}"{{/if}}{{#if youtube}}, "{{social_url type="youtube"}}"{{/if}}{{#if tiktok}}, "{{social_url type="tiktok"}}"{{/if}}{{#if mastodon}}, "{{social_url type="mastodon"}}"{{/if}}],
+        "parentOrganization": {
+            "@type": "Organization",
+            "name": {{json @site.title}},
+            "legalName": "Datos Nexo Latam S. Ep.",
+            "url": "{{@site.url}}/",
+            "description": "Nexo, el medio digital de datos para la toma de decisiones.",
+            "employee": {
+                "@type": "Person",
+                "name": "Annette Planells",
+                "jobTitle": "Directora editorial",
+                "url": "{{@site.url}}/author/annette/"
+            }
+        }
     }
 }
 </script>
