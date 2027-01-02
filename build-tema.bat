@@ -33,7 +33,7 @@ echo.
 
 :: Paso 4: Asigna versión del tema
 echo Renombrando archivo zip
-copy dist\source-nexo-v1-preview.zip dist\source-nexo-v66-preview.zip
+copy dist\source-nexo-v1-preview.zip dist\source-nexo-v67-preview.zip
 echo.
 
 :: Fin

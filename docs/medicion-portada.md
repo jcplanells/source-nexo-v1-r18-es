@@ -58,6 +58,6 @@ La portada ya no se recarga sola. Cada 10 minutos, y solo con la pestaña a la v
 
 El widget (`partials/components/bloque-canal-cola.hbs`) se muestra compacto: solo los números. El botón "Ver gráficas y detalle" lo abre y envía a Umami el evento **canal-widget-abrir** (una vez cada vez que se abre). Datos: `pagina` (ruta donde está el widget) y `disp` (`movil` o `escritorio`). Para la tasa de apertura, dividir entre los eventos `portada-bloque-visto` con `bloque = canal-cola`.
 
-## Widget del terremoto
+## Widget del terremoto (fuera de la portada desde la v67)
 
 Igual que el del Canal: `partials/components/bloque-terremoto.hbs` se muestra compacto y el botón "Ver gráficas y detalle" envía **terremoto-widget-abrir** con `pagina` y `disp`. Tasa de apertura: dividir entre `portada-bloque-visto` con `bloque = terremoto`. El widget se vuelve a dibujar cada 5 minutos y conserva el estado abierto o cerrado.
